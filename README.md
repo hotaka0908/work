@@ -1,93 +1,121 @@
 # 副業ロードマップAI
 
-副業初心者を対象に、個人に合った副業プランをAIが自動生成し、習慣化・実行支援まで行うサブスクリプション型アプリです。
+> 副業初心者を対象に、個人に合った副業プランをAIが自動生成し、習慣化・実行支援まで行うサブスクリプション型モバイルアプリ
 
-## 主な機能
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.1-blue)](https://www.typescriptlang.org/)
+[![React Native](https://img.shields.io/badge/React%20Native-0.73-61dafb)](https://reactnative.dev/)
+[![Expo](https://img.shields.io/badge/Expo-50-000020)](https://expo.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-10-ffca28)](https://firebase.google.com/)
+
+## 🎯 コンセプト
+
+副業を始めたいけど何から始めればいいか分からない初心者向けに、AIがあなた専用の副業ロードマップを作成。タスク管理、進捗可視化、AIコーチングで副業成功まで伴走します。
+
+## ✨ 主な機能
 
 ### 🤖 AI副業診断
-- ユーザープロフィールに基づく最適な副業プラン生成
-- OpenAI GPT-4を活用したパーソナライズされたロードマップ
+- ユーザープロフィール（職業、スキル、利用可能時間、目標収入）に基づく最適な副業プラン生成
+- OpenAI GPT-4を活用した完全パーソナライズされたロードマップ
+- 実現可能なステップバイステップの計画
 
-### 📋 タスク管理
-- 週次タスクの自動生成
+### 📋 スマートタスク管理
+- AIが週次タスクを自動生成
+- 優先度別のタスク分類
 - 進捗管理とリマインダー機能
-- 優先度別タスク分類
+- 完了率の追跡
 
-### 💬 AIチャット相談
+### 💬 24/7 AIチャット相談
 - 24時間利用可能なAI副業コーチ
 - モチベーション維持のサポート
-- 実践的なアドバイス提供
+- 実践的なアドバイスとトラブルシューティング
+- よくある質問への即答
 
 ### 📊 進捗可視化
+- インタラクティブなグラフで成長を可視化
+- タスク完了率の推移
+- モチベーションレベルの記録
 - 詳細な成長ログ
-- インタラクティブなグラフ表示
-- モチベーション分析
 
-### 💰 サブスクリプション管理
-- 無料プラン（月5回AI相談）
-- プレミアムプラン（月30回AI相談、全機能利用可能）
-- RevenueCatによる課金管理
+### 💰 柔軟なサブスクリプション
+- **無料プラン**: 月5回のAI相談
+- **プレミアムプラン**: 月30回のAI相談 + 全機能フルアクセス
+- RevenueCatによる安全な課金管理
 
-## 技術スタック
+## 🛠️ 技術スタック
 
-- **フロントエンド**: React Native + TypeScript
-- **バックエンド**: Firebase
-- **AI**: OpenAI GPT-4 API
-- **課金管理**: RevenueCat
-- **UI**: React Native Paper
-- **チャート**: React Native Chart Kit
-- **ナビゲーション**: React Navigation
+### フロントエンド
+- **React Native 0.73** + **TypeScript 5.1**
+- **Expo 50** - クロスプラットフォーム開発
+- **React Navigation 6** - ナビゲーション
+- **React Native Paper** - マテリアルデザインUI
+- **React Native Chart Kit** - データ可視化
 
-## セットアップ
+### バックエンド
+- **Firebase Authentication** - ユーザー認証
+- **Firestore** - NoSQLデータベース
+- **OpenAI GPT-4 API** - AI機能
+
+### その他
+- **RevenueCat** - サブスクリプション管理
+- **Expo Constants** - 環境変数管理
+
+## 🚀 セットアップ
 
 ### 前提条件
 
-- Node.js 18以上
-- npm または yarn
-- Expo CLI
-- iOS Simulator または Android Emulator
+- **Node.js** 18以上
+- **npm** または **yarn**
+- **Expo CLI**
+- **iOS Simulator** または **Android Emulator**
 
-### インストール
+### クイックスタート
 
-1. リポジトリをクローン
+1. **リポジトリをクローン**
 ```bash
-git clone <repository-url>
+git clone https://github.com/yourusername/fukugyou-roadmap-ai.git
 cd fukugyou-roadmap-ai
 ```
 
-2. 依存関係をインストール
+2. **依存関係をインストール**
 ```bash
 npm install
 ```
 
-3. 環境変数を設定
+3. **環境変数を設定**
 ```bash
 cp .env.example .env
 ```
 
-`.env`ファイルに以下の設定を追加：
+`.env`ファイルを編集して、以下の情報を設定してください：
 - Firebase設定情報
 - OpenAI API Key
 - RevenueCat API Key
 
-### Firebase設定
+**詳細な設定手順は [`SETUP_GUIDE.md`](./SETUP_GUIDE.md) を参照してください。**
 
-1. [Firebase Console](https://console.firebase.google.com/)でプロジェクトを作成
-2. Authentication、Firestore、Hostingを有効化
-3. 設定情報を`.env`ファイルに追加
+### 🔑 必須設定
 
-### OpenAI設定
+#### 1. Firebase設定
 
-1. [OpenAI Platform](https://platform.openai.com/)でAPIキーを取得
-2. `.env`ファイルの`OPENAI_API_KEY`に設定
+1. [Firebase Console](https://console.firebase.google.com/) でプロジェクトを作成
+2. Authentication（メール/パスワード）を有効化
+3. Firestore Database を作成
+4. プロジェクト設定からAPIキーなどを取得し`.env`に設定
 
-### RevenueCat設定
+#### 2. OpenAI設定
 
-1. [RevenueCat](https://www.revenuecat.com/)でアカウント作成
-2. アプリ設定とプロダクト設定を完了
-3. APIキーを`.env`ファイルに設定
+1. [OpenAI Platform](https://platform.openai.com/) でAPIキーを取得
+2. `.env`の`OPENAI_API_KEY`に設定
 
-## 開発
+#### 3. RevenueCat設定（オプション）
+
+1. [RevenueCat](https://www.revenuecat.com/) でアカウント作成
+2. iOS/Androidアプリを設定
+3. APIキーを`.env`に設定
+
+> ⚠️ **セキュリティ**: `.env`ファイルは絶対にGitにコミットしないでください！
+
+## 💻 開発
 
 ### アプリの起動
 
@@ -95,79 +123,145 @@ cp .env.example .env
 npm start
 ```
 
-### iOS Simulatorで実行
+その後、Expoの開発サーバーが起動します：
+- **i** - iOS Simulatorで実行
+- **a** - Android Emulatorで実行
+- **w** - Webブラウザで実行
+
+または個別に実行：
 
 ```bash
+# iOS
 npm run ios
-```
 
-### Android Emulatorで実行
-
-```bash
+# Android
 npm run android
-```
 
-### Webブラウザで実行
-
-```bash
+# Web
 npm run web
 ```
 
-## プロジェクト構造
+### テスト実行
 
-```
-src/
-├── components/          # 共通コンポーネント
-│   └── navigation/      # ナビゲーション関連
-├── screens/             # 画面コンポーネント
-│   ├── auth/           # 認証関連画面
-│   └── main/           # メイン機能画面
-├── services/           # サービス層
-│   ├── AuthContext.tsx # 認証コンテキスト
-│   ├── SubscriptionContext.tsx # サブスク管理
-│   ├── firebase.ts     # Firebase設定
-│   └── openai.ts      # OpenAI API
-├── types/              # TypeScript型定義
-├── utils/              # ユーティリティ関数
-├── hooks/              # カスタムフック
-└── store/              # 状態管理
+```bash
+npm test
 ```
 
-## 主要な画面
+### リント
+
+```bash
+npm run lint
+```
+
+### TypeScriptの型チェック
+
+```bash
+npx tsc --noEmit
+```
+
+## 📁 プロジェクト構造
+
+```
+fukugyou-roadmap-ai/
+├── src/
+│   ├── components/              # 共通コンポーネント
+│   │   ├── common/              # 汎用コンポーネント
+│   │   └── navigation/          # ナビゲーション
+│   ├── screens/                 # 画面コンポーネント
+│   │   ├── auth/                # 認証関連画面
+│   │   │   ├── WelcomeScreen.tsx
+│   │   │   ├── LoginScreen.tsx
+│   │   │   ├── RegisterScreen.tsx
+│   │   │   └── ProfileSetupScreen.tsx
+│   │   └── main/                # メイン機能画面
+│   │       ├── HomeScreen.tsx
+│   │       ├── RoadmapScreen.tsx
+│   │       ├── TasksScreen.tsx
+│   │       ├── ChatScreen.tsx
+│   │       ├── ProgressScreen.tsx
+│   │       ├── SettingsScreen.tsx
+│   │       └── SubscriptionScreen.tsx
+│   ├── services/                # サービス層
+│   │   ├── AuthContext.tsx      # 認証管理
+│   │   ├── SubscriptionContext.tsx  # サブスク管理
+│   │   ├── firebase.ts          # Firebase設定
+│   │   └── openai.ts            # OpenAI API
+│   ├── types/                   # TypeScript型定義
+│   ├── utils/                   # ユーティリティ関数
+│   └── __tests__/               # テストファイル
+├── .env.example                 # 環境変数テンプレート
+├── app.json                     # Expo設定
+├── package.json
+├── tsconfig.json
+├── SETUP_GUIDE.md              # 詳細セットアップガイド
+└── UPGRADE_PLAN.md             # アップグレード計画
+```
+
+## 🎨 主要な画面フロー
 
 ### 認証フロー
-- `WelcomeScreen`: ウェルカム画面
-- `LoginScreen`: ログイン画面
-- `RegisterScreen`: 新規登録画面
-- `ProfileSetupScreen`: プロフィール設定画面
+1. **WelcomeScreen** - アプリの紹介
+2. **LoginScreen** / **RegisterScreen** - ログイン/新規登録
+3. **ProfileSetupScreen** - 初回プロフィール設定
 
-### メイン機能
-- `HomeScreen`: ダッシュボード
-- `RoadmapScreen`: ロードマップ詳細
-- `TasksScreen`: タスク管理
-- `ChatScreen`: AIチャット
-- `ProgressScreen`: 進捗レポート
-- `SettingsScreen`: 設定画面
-- `SubscriptionScreen`: サブスク管理
+### メインフロー
+1. **HomeScreen** - ダッシュボード（ロードマップ概要、タスク状況）
+2. **RoadmapScreen** - 詳細なロードマップ表示
+3. **TasksScreen** - 週次タスク管理
+4. **ChatScreen** - AIコーチとのチャット
+5. **ProgressScreen** - 進捗レポートとグラフ
+6. **SettingsScreen** - アカウント設定
+7. **SubscriptionScreen** - サブスク管理
 
-## デプロイ
+## 🔧 トラブルシューティング
+
+### よくある問題
+
+**Q: アプリが起動しない**
+- `.env`ファイルが正しく設定されているか確認
+- `npm install`を再実行
+- `npx expo start --clear`でキャッシュをクリア
+
+**Q: Firebase接続エラー**
+- Firebase設定が`.env`に正しく記載されているか確認
+- Firebase ConsoleでAuthentication、Firestoreが有効化されているか確認
+
+**Q: OpenAI APIエラー**
+- APIキーが有効か確認
+- API利用制限に達していないか確認
+
+詳細は[SETUP_GUIDE.md](./SETUP_GUIDE.md)を参照してください。
+
+## 📦 ビルドとデプロイ
 
 ### iOS App Store
 
 ```bash
-expo build:ios
+eas build --platform ios
 ```
 
 ### Google Play Store
 
 ```bash
-expo build:android
+eas build --platform android
 ```
 
-## ライセンス
+> 詳細は[Expo EAS Build](https://docs.expo.dev/build/introduction/)を参照
 
-このプロジェクトはMITライセンスの下で公開されています。
+## 🤝 コントリビューション
 
-## サポート
+プルリクエストを歓迎します！大きな変更の場合は、まずIssueで議論してください。
 
-質問やバグ報告は、Issuesページまでお願いします。
+## 📄 ライセンス
+
+このプロジェクトは[MITライセンス](./LICENSE)の下で公開されています。
+
+## 📞 サポート
+
+- **バグ報告**: [Issues](https://github.com/yourusername/fukugyou-roadmap-ai/issues)
+- **機能リクエスト**: [Issues](https://github.com/yourusername/fukugyou-roadmap-ai/issues)
+- **質問**: [Discussions](https://github.com/yourusername/fukugyou-roadmap-ai/discussions)
+
+---
+
+Made with ❤️ using React Native, TypeScript, and OpenAI GPT-4

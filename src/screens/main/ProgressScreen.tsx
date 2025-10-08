@@ -261,6 +261,8 @@ const ProgressScreen = () => {
               data={getTasksChartData()}
               width={screenWidth - 80}
               height={200}
+              yAxisLabel=""
+              yAxisSuffix=""
               chartConfig={{
                 ...chartConfig,
                 color: (opacity = 1) => `rgba(16, 185, 129, ${opacity})`,

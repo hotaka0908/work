@@ -74,11 +74,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const fetchUserData = async (firebaseUser: FirebaseUser) => {
     const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
     if (userDoc.exists()) {
-      const userData = userDoc.data() as User;
+      const userData = userDoc.data();
+
+      // Convert Firestore Timestamp to Date
+      const createdAt = userData.createdAt?.toDate ? userData.createdAt.toDate() : new Date(userData.createdAt);
+
       setCurrentUser({
         ...userData,
-        createdAt: userData.createdAt instanceof Date ? userData.createdAt : new Date(userData.createdAt)
-      });
+        createdAt,
+      } as User);
     }
   };
 

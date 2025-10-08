@@ -1,17 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ScrollView, 
-  KeyboardAvoidingView, 
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  KeyboardAvoidingView,
   Platform,
-  Alert 
+  Alert
 } from 'react-native';
 import { TextInput, Button, Card, Chip } from 'react-native-paper';
+import { doc, getDoc, setDoc, increment } from 'firebase/firestore';
 import { useAuth } from '@/services/AuthContext';
 import { useSubscription } from '@/services/SubscriptionContext';
 import { OpenAIService } from '@/services/openai';
+import { db } from '@/services/firebase';
 import { ChatMessage } from '@/types';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
@@ -49,16 +51,30 @@ const ChatScreen = () => {
   }, [messages]);
 
   const loadChatHistory = async () => {
-    // TODO: Load from Firestore
-    // For now, add a welcome message
-    const welcomeMessage: ChatMessage = {
-      id: '1',
-      userId: currentUser?.id || '',
-      content: 'こんにちは！副業に関するご質問やお悩みがあれば、お気軽にお聞かせください。あなたの副業成功をサポートします！',
-      role: 'assistant',
-      timestamp: new Date()
-    };
-    setMessages([welcomeMessage]);
+    if (!currentUser) return;
+
+    try {
+      // Load monthly usage from Firestore
+      const now = new Date();
+      const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const usageDoc = await getDoc(doc(db, 'users', currentUser.id, 'usage', monthKey));
+
+      if (usageDoc.exists()) {
+        setMonthlyUsage(usageDoc.data().chatCount || 0);
+      }
+
+      // For now, add a welcome message
+      const welcomeMessage: ChatMessage = {
+        id: '1',
+        userId: currentUser.id,
+        content: 'こんにちは！副業に関するご質問やお悩みがあれば、お気軽にお聞かせください。あなたの副業成功をサポートします！',
+        role: 'assistant',
+        timestamp: new Date()
+      };
+      setMessages([welcomeMessage]);
+    } catch (error) {
+      console.error('Failed to load chat history:', error);
+    }
   };
 
   const canSendMessage = () => {
@@ -106,19 +122,8 @@ const ChatScreen = () => {
     setLoading(true);
 
     try {
-      const userProfile = {
-        occupation: (currentUser as any)?.occupation || '',
-        desiredSideJob: (currentUser as any)?.desiredSideJob || [],
-        skills: (currentUser as any)?.skills || [],
-        experience: (currentUser as any)?.experience || 'beginner',
-        availableTime: (currentUser as any)?.availableTime || 5,
-        goals: (currentUser as any)?.goals || '',
-        currentIncome: (currentUser as any)?.currentIncome || 0,
-        targetIncome: (currentUser as any)?.targetIncome || 50000,
-      };
+      const aiResponse = await OpenAIService.chatWithAI(text, messages, currentUser?.profile);
 
-      const aiResponse = await OpenAIService.chatWithAI(text, messages, userProfile);
-      
       const assistantMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
         userId: currentUser?.id || '',
@@ -128,9 +133,20 @@ const ChatScreen = () => {
       };
 
       setMessages(prev => [...prev, assistantMessage]);
-      setMonthlyUsage(prev => prev + 1);
-      
-      // TODO: Save to Firestore
+
+      // Update usage in Firestore
+      if (currentUser) {
+        const now = new Date();
+        const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const usageRef = doc(db, 'users', currentUser.id, 'usage', monthKey);
+
+        await setDoc(usageRef, {
+          chatCount: increment(1),
+          lastUpdated: now
+        }, { merge: true });
+
+        setMonthlyUsage(prev => prev + 1);
+      }
     } catch (error: any) {
       Alert.alert('エラー', error.message);
     } finally {

@@ -241,23 +241,23 @@ const SubscriptionScreen = () => {
                 id="1"
                 left={() => <List.Icon icon="help-circle" />}
               >
-                <List.Item description="はい、いつでも設定画面から解約可能です。解約後も期間終了まで全機能をご利用いただけます。" />
+                <List.Item title="" description="はい、いつでも設定画面から解約可能です。解約後も期間終了まで全機能をご利用いただけます。" />
               </List.Accordion>
-              
+
               <List.Accordion
                 title="他のデバイスでも利用できますか？"
                 id="2"
                 left={() => <List.Icon icon="help-circle" />}
               >
-                <List.Item description="同じApple IDまたはGoogle アカウントでサインインすれば、複数のデバイスで利用可能です。" />
+                <List.Item title="" description="同じApple IDまたはGoogle アカウントでサインインすれば、複数のデバイスで利用可能です。" />
               </List.Accordion>
-              
+
               <List.Accordion
                 title="購入履歴を復元するには？"
                 id="3"
                 left={() => <List.Icon icon="help-circle" />}
               >
-                <List.Item description="下の「購入履歴を復元」ボタンを押すことで、過去の購入を復元できます。" />
+                <List.Item title="" description="下の「購入履歴を復元」ボタンを押すことで、過去の購入を復元できます。" />
               </List.Accordion>
             </List.AccordionGroup>
           </Card.Content>

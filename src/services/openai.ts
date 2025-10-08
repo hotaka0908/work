@@ -1,8 +1,16 @@
 import OpenAI from 'openai';
+import Constants from 'expo-constants';
 import { UserProfile, Roadmap, RoadmapStep, Task, ChatMessage } from '@/types';
 
+const apiKey = Constants.expoConfig?.extra?.openaiApiKey;
+
+if (!apiKey) {
+  throw new Error('OpenAI API key is not configured. Please check your .env file and app.json');
+}
+
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey,
+  dangerouslyAllowBrowser: true, // Required for React Native
 });
 
 export class OpenAIService {
@@ -61,14 +69,25 @@ export class OpenAIService {
       const content = response.choices[0].message.content;
       if (!content) throw new Error('No response from OpenAI');
 
-      const roadmapData = JSON.parse(content);
-      
+      let roadmapData;
+      try {
+        roadmapData = JSON.parse(content);
+      } catch (parseError) {
+        console.error('Failed to parse OpenAI response:', content);
+        throw new Error('AIからの応答形式が不正です');
+      }
+
+      // Validate required fields
+      if (!roadmapData.title || !roadmapData.steps || !Array.isArray(roadmapData.steps)) {
+        throw new Error('AIからの応答に必要な情報が含まれていません');
+      }
+
       // Add required fields
       roadmapData.id = Date.now().toString();
       roadmapData.userId = '';  // Will be set by caller
       roadmapData.createdAt = new Date();
       roadmapData.updatedAt = new Date();
-      
+
       // Add IDs to steps
       roadmapData.steps = roadmapData.steps.map((step: any, index: number) => ({
         ...step,
@@ -79,6 +98,9 @@ export class OpenAIService {
       return roadmapData as Roadmap;
     } catch (error) {
       console.error('Failed to generate roadmap:', error);
+      if (error instanceof Error) {
+        throw error;
+      }
       throw new Error('ロードマップの生成に失敗しました');
     }
   }
@@ -124,8 +146,19 @@ export class OpenAIService {
       const content = response.choices[0].message.content;
       if (!content) throw new Error('No response from OpenAI');
 
-      const tasksData = JSON.parse(content);
-      
+      let tasksData;
+      try {
+        tasksData = JSON.parse(content);
+      } catch (parseError) {
+        console.error('Failed to parse OpenAI response:', content);
+        throw new Error('AIからの応答形式が不正です');
+      }
+
+      // Validate response
+      if (!tasksData.tasks || !Array.isArray(tasksData.tasks)) {
+        throw new Error('AIからの応答に必要な情報が含まれていません');
+      }
+
       // Add required fields
       const tasks: Task[] = tasksData.tasks.map((task: any, index: number) => ({
         id: `${roadmap.id}_task_${Date.now()}_${index}`,
@@ -142,6 +175,9 @@ export class OpenAIService {
       return tasks;
     } catch (error) {
       console.error('Failed to generate weekly tasks:', error);
+      if (error instanceof Error) {
+        throw error;
+      }
       throw new Error('週次タスクの生成に失敗しました');
     }
   }

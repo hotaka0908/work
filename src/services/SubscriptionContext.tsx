@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import Purchases, { CustomerInfo, PurchasesOffering } from 'react-native-purchases';
+import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 import { useAuth } from './AuthContext';
 
 interface SubscriptionContextType {
@@ -32,9 +34,19 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
   useEffect(() => {
     const initializePurchases = async () => {
       try {
-        // TODO: Replace with your RevenueCat API key
+        const apiKey = Platform.select({
+          ios: Constants.expoConfig?.extra?.revenueCatApiKeyIos,
+          android: Constants.expoConfig?.extra?.revenueCatApiKeyAndroid,
+        });
+
+        if (!apiKey) {
+          console.warn('RevenueCat API key not configured');
+          setLoading(false);
+          return;
+        }
+
         await Purchases.configure({
-          apiKey: 'your_revenuecat_api_key',
+          apiKey,
         });
 
         if (currentUser) {

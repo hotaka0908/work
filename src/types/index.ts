@@ -6,6 +6,7 @@ export interface User {
   profileCompleted: boolean;
   createdAt: Date;
   subscriptionStatus: 'free' | 'premium';
+  profile?: UserProfile;
 }
 
 export interface UserProfile {
@@ -134,6 +135,7 @@ export type RootStackParamList = {
   Login: undefined;
   Register: undefined;
   ProfileSetup: undefined;
+  MainTabs: undefined;
   Home: undefined;
   Roadmap: { roadmapId: string };
   Tasks: undefined;
